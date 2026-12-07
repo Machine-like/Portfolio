@@ -13,20 +13,31 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=6" />
-  <script>document.documentElement.classList.add("js");</script>
+  <link rel="stylesheet" href="style.css?v=7" />
+  <script>
+    document.documentElement.classList.add("js");
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem("theme"); } catch (e) {}
+      if (!t) t = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.dataset.theme = t;
+    })();
+  </script>
 </head>
 <body>
 
 <header class="bar" id="bar">
   <a href="#top" class="bar-name">Swayam Swastik Dash</a>
+  <div class="bar-right">
   <nav class="bar-links" id="barLinks">
     <a href="#work">Work</a>
     <a href="#experience">Experience</a>
     <a href="#skills">Skills</a>
     <a href="#contact">Contact</a>
   </nav>
+  <button class="theme" id="themeBtn" aria-label="Switch colour theme"><span class="dot"></span><span class="lbl">Dark</span></button>
   <button class="bar-menu" id="barMenu" aria-label="Menu" aria-expanded="false">Menu</button>
+  </div>
 </header>
 
 <main id="top">
@@ -284,6 +295,6 @@
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
-<script src="script.js?v=6" defer></script>
+<script src="script.js?v=7" defer></script>
 </body>
 </html>

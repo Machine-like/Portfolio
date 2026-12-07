@@ -16,6 +16,21 @@
     }));
   }
 
+  // ---------- theme toggle ----------
+  const themeBtn = document.getElementById("themeBtn");
+  const root = document.documentElement;
+  const paintBtn = () => { themeBtn.querySelector(".lbl").textContent = root.dataset.theme === "dark" ? "Light" : "Dark"; };
+  paintBtn();
+  themeBtn.addEventListener("click", () => {
+    root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+    try { localStorage.setItem("theme", root.dataset.theme); } catch (e) {}
+    paintBtn();
+  });
+  window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", (e) => {
+    let saved = null; try { saved = localStorage.getItem("theme"); } catch (err) {}
+    if (!saved) { root.dataset.theme = e.matches ? "dark" : "light"; paintBtn(); }
+  });
+
   // ---------- top bar ----------
   const bar = document.getElementById("bar");
   const menu = document.getElementById("barMenu");

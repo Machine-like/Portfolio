@@ -15,6 +15,24 @@
   --green-ink: #1d7a3a;
   --pad: max(5vw, 20px);
   --font: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --glass: rgba(255,255,255,.92);
+  --card: #ffffff;
+  --contact: #111111;
+  --dim: #d2d2d2;
+}
+:root[data-theme="dark"] {
+  --bg: #121315;
+  --ink: #ededeb;
+  --mute: #9b9c9e;
+  --rule: #2a2b2e;
+  --soft: #1a1b1e;
+  --green: #45b866;
+  --green-ink: #62cf82;
+  --glass: rgba(18,19,21,.9);
+  --card: #e9e8e4;
+  --contact: #0a0a0b;
+  --dim: #3a3b3f;
+  color-scheme: dark;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; min-width: 0; }
 html { scroll-padding-top: 72px; }
@@ -36,7 +54,7 @@ a { color: inherit; }
   display: flex; align-items: center; justify-content: space-between;
   padding: 18px var(--pad); background: rgba(255,255,255,0); transition: background .3s, box-shadow .3s;
 }
-.bar.solid { background: rgba(255,255,255,.92); backdrop-filter: blur(10px); box-shadow: 0 1px 0 var(--rule); }
+.bar.solid { background: var(--glass); backdrop-filter: blur(10px); box-shadow: 0 1px 0 var(--rule); }
 .bar-name { font-weight: 700; text-decoration: none; letter-spacing: -.01em; }
 .bar-links { display: flex; gap: 28px; }
 .bar-links a { text-decoration: none; color: var(--mute); transition: color .2s; }
@@ -74,7 +92,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
   font-size: clamp(26px, 3.6vw, 52px); line-height: 1.16; letter-spacing: -.02em; font-weight: 600;
   max-width: 22em;
 }
-.js .ink .w { color: #d2d2d2; transition: color .25s; }
+.js .ink .w { color: var(--dim); transition: color .25s; }
 .js .ink .w.lit { color: var(--ink); }
 
 /* ---------- chapters ---------- */
@@ -112,6 +130,22 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
 
 .step-img { display: none; }
 
+/* dark mode: renders sit on a light card */
+:root[data-theme="dark"] .stage img.cut { background: var(--card); border-radius: 6px; padding: 5%; }
+:root[data-theme="dark"] .step-img:not(.photo) { border-radius: 6px; padding: 4%; }
+:root[data-theme="dark"] .hero-stage img { filter: drop-shadow(0 30px 40px rgba(0,0,0,.5)); }
+body { transition: background-color .3s, color .3s; }
+
+/* theme toggle */
+.bar-right { display: flex; align-items: center; gap: 28px; }
+.theme {
+  font: inherit; font-size: 15px; font-weight: 600; color: var(--ink); background: none; cursor: pointer;
+  border: 1.5px solid var(--rule); border-radius: 999px; padding: 7px 14px; min-height: 36px;
+  display: inline-flex; align-items: center; gap: 8px; transition: border-color .2s;
+}
+.theme:hover { border-color: var(--ink); }
+.theme .dot { width: 12px; height: 12px; border-radius: 50%; background: var(--ink); box-shadow: inset -4px 0 0 var(--bg); }
+
 /* Accio figures panel */
 .figs-stage { align-content: center; }
 .figs { display: grid; gap: 0; border-top: 1.5px solid var(--ink); align-self: center; }
@@ -128,7 +162,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
 }
 .strip-track { display: flex; gap: 3vw; padding: 0 var(--pad); width: max-content; will-change: transform; }
 .strip-track figure { width: clamp(240px, 30vw, 440px); flex: none; }
-.strip-track img { width: 100%; aspect-ratio: 1; object-fit: contain; background: #fff; padding: 8%; border-radius: 4px; }
+.strip-track img { width: 100%; aspect-ratio: 1; object-fit: contain; background: var(--card); padding: 8%; border-radius: 4px; }
 .strip-track figcaption { margin-top: 12px; font-weight: 600; }
 
 /* ---------- blocks ---------- */
@@ -168,7 +202,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
 .list span { color: var(--mute); font-variant-numeric: tabular-nums; }
 
 /* ---------- contact ---------- */
-.contact { padding: clamp(100px, 18vh, 200px) var(--pad); background: var(--ink); color: #fff; margin-top: 10vh; }
+.contact { padding: clamp(100px, 18vh, 200px) var(--pad); background: var(--contact); color: #fff; margin-top: 10vh; }
 .contact-lead { font-size: clamp(20px, 2vw, 28px); color: #bdbdbd; max-width: 26em; }
 .contact-mail {
   display: inline-block; margin: 20px 0 36px; text-decoration: none; overflow-wrap: anywhere;
@@ -180,7 +214,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
 .contact-row { display: flex; flex-wrap: wrap; gap: 32px; }
 .contact-row a { text-decoration: none; font-weight: 600; font-size: 18px; padding: 10px 0; border-bottom: 1.5px solid #555; }
 .contact-row a:hover { border-color: var(--green); }
-.foot { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; padding: 22px var(--pad); background: var(--ink); color: #8a8a8a; font-size: 14px; border-top: 1px solid #2a2a2a; }
+.foot { background: var(--contact) !important; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; padding: 22px var(--pad); background: var(--ink); color: #8a8a8a; font-size: 14px; border-top: 1px solid #2a2a2a; }
 
 /* ---------- narrow ---------- */
 @media (max-width: 900px) {
@@ -194,7 +228,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
   .step p { color: var(--ink); }
   .step-img {
     display: block; width: 100%; max-height: 62svh; object-fit: contain; margin: 0 auto 4px;
-    background: #fff;
+    background: var(--card);
   }
   .step-img.photo { object-fit: cover; aspect-ratio: 4 / 3; max-height: none; border-radius: 4px; }
   .step-img.photo.fit { object-fit: contain; aspect-ratio: auto; max-height: 62svh; }
@@ -206,13 +240,15 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
 @media (max-width: 700px) {
   body { font-size: 16px; }
   .bar-menu { display: block; }
+  .bar-right { gap: 16px; }
+  .theme .lbl { display: none; }
   .bar-links {
-    position: fixed; inset: 60px 0 auto 0; flex-direction: column; gap: 0; background: #fff;
+    position: fixed; inset: 60px 0 auto 0; flex-direction: column; gap: 0; background: var(--bg);
     padding: 8px var(--pad) 20px; box-shadow: 0 1px 0 var(--rule); display: none;
   }
   .bar-links.open { display: flex; }
   .bar-links a { padding: 12px 0; font-size: 20px; color: var(--ink); }
-  .bar { background: rgba(255,255,255,.92); }
+  .bar { background: var(--glass); }
   .hero { padding-top: 84px; }
   .hero-name .line:last-child { text-align: left; }
   .hero-foot { flex-direction: column; align-items: start; }
