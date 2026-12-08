@@ -208,7 +208,9 @@ body { transition: background-color .3s, color .3s; }
 .oc-link { font-weight: 700; text-decoration: none; padding: 12px 20px; border: 1.5px solid var(--ink); border-radius: 999px; white-space: nowrap; transition: background .2s, color .2s; }
 .oc-link:hover { background: var(--ink); color: var(--bg); }
 .oc-photos:empty { display: none; }
-.oc-photos { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; margin-top: 36px; }
+.oc-photos { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(326px, 100%), 1fr)); gap: 16px; margin-top: 36px; align-items: start; }
+.oc-photos .instagram-media, .oc-photos iframe { min-width: 0 !important; width: 100% !important; max-width: 540px !important; margin: 0 !important; border-radius: 10px !important; }
+.oc-photos blockquote.instagram-media { background: var(--card); border: 1px solid var(--rule); padding: 24px; }
 @media (max-width: 700px) { .oc { grid-template-columns: 1fr; } .oc-link { justify-self: start; } }
 
 /* ---------- contact ---------- */
