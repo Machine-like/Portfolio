@@ -201,6 +201,16 @@ body { transition: background-color .3s, color .3s; }
 .list li { display: grid; grid-template-columns: 7.5em 1fr; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--rule); }
 .list span { color: var(--mute); font-variant-numeric: tabular-nums; }
 
+/* ---------- off the clock ---------- */
+.oc { display: grid; grid-template-columns: minmax(0, 1.6fr) auto; gap: 24px 48px; align-items: end; border-top: 1.5px solid var(--ink); padding-top: 24px; }
+.oc-lead { font-size: clamp(22px, 2.4vw, 34px); line-height: 1.25; letter-spacing: -.015em; font-weight: 500; max-width: 24em; }
+.oc-lead strong { color: var(--green-ink); font-weight: 700; }
+.oc-link { font-weight: 700; text-decoration: none; padding: 12px 20px; border: 1.5px solid var(--ink); border-radius: 999px; white-space: nowrap; transition: background .2s, color .2s; }
+.oc-link:hover { background: var(--ink); color: var(--bg); }
+.oc-photos:empty { display: none; }
+.oc-photos { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; margin-top: 36px; }
+@media (max-width: 700px) { .oc { grid-template-columns: 1fr; } .oc-link { justify-self: start; } }
+
 /* ---------- contact ---------- */
 .contact { padding: clamp(100px, 18vh, 200px) var(--pad); background: var(--contact); color: #fff; margin-top: 10vh; }
 .contact-lead { font-size: clamp(20px, 2vw, 28px); color: #bdbdbd; max-width: 26em; }
