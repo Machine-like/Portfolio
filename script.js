@@ -95,7 +95,7 @@
       if (navMap[e.target.id]) navMap[e.target.id].classList.add("here");
     });
   }, { rootMargin: "-50% 0px -50% 0px" });
-  ["work", "experience", "skills", "contact"].forEach((id) => { const el = document.getElementById(id); if (el) navObserver.observe(el); });
+  ["work", "experience", "skills", "offclock", "contact"].forEach((id) => { const el = document.getElementById(id); if (el) navObserver.observe(el); });
 
   // ---------- scroll-linked frame loop ----------
   const wheel = document.getElementById("heroWheel");

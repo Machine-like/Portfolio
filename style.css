@@ -202,6 +202,7 @@ body { transition: background-color .3s, color .3s; }
 .list span { color: var(--mute); font-variant-numeric: tabular-nums; }
 
 /* ---------- off the clock ---------- */
+.offclock { background: var(--soft); margin-top: clamp(80px, 14vh, 160px); padding-top: clamp(64px, 10vh, 120px); padding-bottom: clamp(64px, 10vh, 120px); }
 .oc { display: grid; grid-template-columns: minmax(0, 1.6fr) auto; gap: 24px 48px; align-items: end; border-top: 1.5px solid var(--ink); padding-top: 24px; }
 .oc-lead { font-size: clamp(22px, 2.4vw, 34px); line-height: 1.25; letter-spacing: -.015em; font-weight: 500; max-width: 24em; }
 .oc-lead strong { color: var(--green-ink); font-weight: 700; }
